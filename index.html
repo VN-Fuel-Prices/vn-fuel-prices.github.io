@@ -49,8 +49,13 @@ td i{font-style:normal;color:var(--mute);font-size:14px;margin-left:4px}td.hi{fo
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
 .none{color:var(--mute);padding:32px 0}
 .warn{background:#fff;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px;max-width:70ch}
+.up{color:#d9001f}.dn{color:#0b8a4b}.eq{color:#e0a100}
+#why{border-top:1px solid var(--line2);margin-top:52px;padding-top:36px}#why p{margin:0;max-width:75ch}#why a{color:inherit}
+#sum{display:grid;gap:8px;margin:6px 0 22px}.watch{background:var(--sky);border-radius:12px;padding:16px 20px;margin-bottom:10px}.watch h3{margin-bottom:4px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px 36px;padding:22px 0;border-top:1px solid var(--line)}.ev h3{font-size:18px}.ev h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--mute)}.ev .mv{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}.ev .src{font-size:14px;color:var(--mute);margin-top:6px}
+summary{font-weight:600;min-height:44px;display:list-item;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:inherit}
-@media(max-width:800px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header{padding-bottom:24px}h1{margin-top:16px}.dl{margin-bottom:10px}.now{gap:10px}.card{padding:14px 14px 0}.card h2{font-size:14px;min-height:3.1em}.card svg{width:calc(100% + 28px);margin-inline:-14px;height:44px}.card strong{font-size:16px}main section{padding-top:40px}.f label{flex:1 1 90px;display:grid}.f select{margin:0;width:100%}}
 @media(max-width:600px){#rep{min-width:0;font-size:14px}#rep th,#rep td{padding-left:4px}#rep .key{margin-right:5px}#rep :is(th,td):nth-child(3){display:none}#rep thead th{font-size:13px}td i{display:block;margin:0;font-size:13px}.scroll #st{min-width:0;font-size:14px}#st th,#st td{padding-left:6px}.tabs{gap:0 16px}.tabs button{font-size:15px}}
 @media(max-width:600px){thead th{white-space:normal}#st td,#st th{font-size:13px}#rep td{font-size:13.5px}#rep td i,#st td i{font-size:12.5px}}
@@ -60,8 +65,8 @@ footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:8
 @media(min-width:1400px){.w{max-width:1760px;padding:0 40px}
 header{padding:32px 0}header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:48px}header .w>*{grid-column:1}header .now{grid-column:2;grid-row:1/-1;margin:0}
 h1{margin-top:0}.dl{order:2}.bar{margin-bottom:12px;gap:16px}
-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:64px}main section{padding-top:40px}
-main section:nth-of-type(1){grid-column:2;grid-row:1}main section:nth-of-type(2){grid-column:1;grid-row:1/3}main section:nth-of-type(3){grid-column:2;grid-row:2}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:64px}main section{padding-top:40px}
+main section:nth-of-type(1){grid-column:2;grid-row:1}main section:nth-of-type(2){grid-column:1;grid-row:1/3}main section:nth-of-type(3){grid-column:2;grid-row:2}main #why{grid-column:1/-1;grid-row:3}
 main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.scroll #rep{min-width:0;font-size:15px}#rep th,#rep td{padding-left:8px}#rep td i{display:block;margin:0}}
 @media(min-width:2200px){.w{max-width:2040px}}
 </style></head><body>
@@ -80,6 +85,27 @@ main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.sc
 <div id="v-gap" style="margin-top:16px"><p class="sub">Diesel price minus gasoline price, VND/liter. Above zero, diesel costs more.</p><div class="ch" id="c5"></div></div></div></div></section>
 <section><div class="head"><h2>This year against past years</h2><div class="tabs" id="yf" role="group" aria-label="Fuel"><button type="button" data-k="dau">Diesel</button><button type="button" data-k="xang">Gasoline</button></div></div>
 <div class="g2"><div><div class="leg" id="yl"></div><div class="ch" id="c7"></div></div><div class="scroll"><table id="yt"></table></div></div></section>
+<section id="why"><h2>Why prices moved</h2><div id="sum"></div>
+<div class="watch" data-until="2027-01-07"><h3>What to watch: the VAT exemption on fuel ends on 31 December 2026</h3><p>The Ministry of Finance has proposed bringing back 10% VAT on fuel from 1 January 2027. It estimates about 2,400 VND/liter more for diesel and 1,900 for gasoline. As of 23 December this was a proposal, not a decision. Source: <a href="https://cafef.vn/xang-dau-co-the-chiu-thue-vat-10-tro-lai-tu-ngay-1-1-2027-18826122322502871.chn">CafeF</a>.</p></div>
+<!-- Event notes, newest first. The price moves are worked out from data-from and data-to. -->
+<div class="ev" data-from="2026-12-17" data-to="2026-12-24"><div><p class="sub"></p><h3>A small rise after tanker attacks</h3><div class="mv"></div></div>
+<div><h4>World</h4><p>Iran hit at least eight oil tankers in one day, the most since the war began. Brent gained 5.5% in the week to 18 December and closed at $90.02 a barrel.</p><p class="src">Source: <a href="https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/">The National</a></p></div>
+<div><h4>Vietnam</h4><p>The ministry named Gulf shipping risk and a stronger US dollar among the causes. The price stabilization fund was not used.</p><p class="src">Source: <a href="https://thongtincongthuong.vn/gia-xang-dau-dieu-chinh-tu-15h-ngay-24-12/">Ministry of Industry and Trade</a></p></div></div>
+<div class="ev" data-from="2026-10-08" data-to="2026-12-17"><div><p class="sub"></p><h3>More supply and a gasoline tax cut</h3><div class="mv"></div></div>
+<div><h4>World</h4><p>JPMorgan estimated a surplus of about 1.4 million barrels a day in October, and hopes grew that tension with Iran would ease. In December the International Energy Agency forecast oversupply in 2027.</p><p class="src">Source: <a href="https://dantri.com.vn/kinh-doanh/dieu-gi-khien-gia-xang-giam-hon-6600-donglit-chi-sau-4-ky-dieu-hanh-20261113101217172.htm">Dân trí</a>, <a href="https://hanoimoi.vn/gia-xang-dau-dong-loat-giam-manh-1771156.html">Hà Nội Mới</a></p></div>
+<div><h4>Vietnam</h4><p>The special consumption tax on gasoline went to 0% from 1 November 2026 to 31 March 2027. Diesel does not carry this tax, so its price did not change that day.</p><p class="src">Source: <a href="https://cand.vn/gia-xang-e5ron92-giam-hon-1800-donglit-post826478.html">Công an Nhân dân</a></p></div></div>
+<details><summary>Earlier in 2026</summary>
+<div class="ev" data-from="2026-07-02" data-to="2026-10-08"><div><p class="sub"></p><h3>Fighting returns to the Gulf</h3><div class="mv"></div></div>
+<div><h4>World</h4><p>Traffic through the Strait of Hormuz nearly stalled in July and Brent closed at $100.69. Fighting resumed on 30 August, and Brent passed $100 again on 9 September.</p><p class="src">Source: <a href="https://vov.vn/thi-truong/gia-xang-dau-hom-nay-247-gia-dau-vuot-moc-100-usdthung-do-gian-doan-nguon-cung-post1317959.vov">VOV</a>, <a href="https://mansfield.energy/2026/09/09/brent-tops-100-as-middle-east-supply-risks-keep-oil-and-diesel-prices-elevated/">Mansfield Energy</a></p></div>
+<div><h4>Vietnam</h4><p>Environmental protection tax stayed at zero and fuel stayed exempt from VAT, first to 30 September and then to 31 December. Taxes stayed low while world prices rose.</p><p class="src">Source: <a href="https://tapchikinhtetaichinh.vn/tu-0h-ngay-17-dieu-chinh-gia-ban-cac-mat-hang-xang-dau-trong-nuoc-160511.html">Finance magazine</a>, <a href="https://cand.vn/gia-xang-e5ron92-giam-hon-1800-donglit-post826478.html">Công an Nhân dân</a></p></div></div>
+<div class="ev" data-from="2026-04-03" data-to="2026-07-02"><div><p class="sub"></p><h3>Ceasefire brings prices down</h3><div class="mv"></div></div>
+<div><h4>World</h4><p>The US and Iran announced a ceasefire on 8 April. By late June tankers were leaving Hormuz again and Brent closed at $73.74, around its lowest since before the war.</p><p class="src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis">Wikipedia</a>, <a href="https://vietnambiz.vn/gia-xang-dau-hom-nay-256-lao-doc-khoang-4-khi-nhieu-tau-cho-dau-roi-khoi-eo-bien-hormuz-20266257113319.htm">Vietnambiz</a></p></div>
+<div><h4>Vietnam</h4><p>Diesel fell by almost 10,000 VND/liter on 9 April alone, after the diesel price on the world market dropped 26.5% in a day.</p><p class="src">Source: <a href="https://thanhnien.vn/gia-xang-dau-giam-manh-dau-diesel-giam-gan-10000-dong-lit-185260409155002328.htm">Thanh Niên</a></p></div></div>
+<div class="ev" data-from="2026-02-26" data-to="2026-04-03"><div><p class="sub"></p><h3>War in Iran closes the Strait of Hormuz</h3><div class="mv"></div></div>
+<div><h4>World</h4><p>The US and Israel attacked Iran at the end of February and the strait closed. It carries about 20% of the oil the world uses. Brent rose to around $103 a barrel in March.</p><p class="src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis">Wikipedia</a>, <a href="https://nguoiquansat.vn/shs-bien-dong-hormuz-day-gia-xang-dau-trong-nuoc-tang-gan-60-viet-nam-kich-hoat-loat-giai-phap-ung-pho-kip-thoi-281986.html">Người Quan Sát</a></p></div>
+<div><h4>Vietnam</h4><p>The government cut fuel import tax to 0% in March, paid part of the price from the stabilization fund, and from 27 March removed environmental, special consumption and value added tax.</p><p class="src">Source: <a href="https://vneconomy.vn/ha-kich-san-thue-bao-ve-moi-truong-tu-0h-ngay-273.htm">VnEconomy</a>, <a href="https://dantri.com.vn/kinh-doanh/vi-sao-gia-xang-giam-manh-hon-9500-donglit-chi-trong-2-ngay-20260327071412343.htm">Dân trí</a></p></div></div>
+</details>
+<p class="sub" style="margin-top:16px">Event notes written on <time datetime="2026-12-25">25 Dec 2026</time> from the news sources linked above.</p></section>
 </main>
 <footer><div class="w"><p>Source: <a href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
 <!-- One line per price change: [effective date, diesel zone 1, gasoline zone 1, diesel zone 2, gasoline zone 2]. Add new lines at the end. -->
@@ -377,7 +403,7 @@ R.forEach((r,i)=>{const p=R[i-1];for(const k of['dau','xang']){r['c_'+k]=p&&r[k]
 const S=[['dau','Diesel 0.05S-II'],['xang','Gasoline RON 95-III']],L=R.at(-1),P=R.at(-2),YS=[...new Set(R.map(r=>r.y))];
 const p2=n=>String(n).padStart(2,'0'),f=n=>n==null?'–':Math.round(n).toLocaleString('en-US'),sg=n=>n==null?'–':(n>0?'+':n<0?'−':'')+f(Math.abs(n));
 const dl=r=>`${p2(r.day)} ${MN[r.m-1]} ${r.y}`,ds=r=>`${p2(r.day)} ${MN[r.m-1]}`+(r.y===L.y?'':' '+r.y);
-const par=n=>n<0?`(${f(-n)})`:f(n),pct=n=>(n*100).toFixed(1).replace('-','−')+'%',ar=n=>n>0?'▲ ':n<0?'▼ ':'';
+const par=n=>n<0?`(${f(-n)})`:f(n),pct=n=>(n*100).toFixed(1).replace('-','−')+'%',ar=n=>n>0?'<span class="up">▲</span> ':n<0?'<span class="dn">▼</span> ':'<span class="eq">■</span> ';
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,col=k=>`var(--${k})`,key=(c,n)=>`<span><span class="key" style="background:${c}"></span>${n}</span>`;
 const LEG=S.map(([k,n])=>key(col(k),n)).join('');document.querySelectorAll('.leg:empty:not(#yl)').forEach(e=>e.innerHTML=LEG);
 // Group price changes by month, quarter or year
@@ -392,6 +418,16 @@ if(Date.now()-Date.parse(CK)>3*DAY)$('warn').innerHTML='<div class="warn">This p
 const spark=k=>{const v=R.filter(r=>r.t>L.t-366*DAY&&r[k]),lo=Math.min(...v.map(r=>r[k])),hi=Math.max(...v.map(r=>r[k])),a=v[0].t,p=v.map(r=>((r.t-a)/(L.t-a)*300).toFixed(1)+','+(66-(r[k]-lo)/(hi-lo)*60).toFixed(1)).join('L');return`<svg viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Price over the last 12 months"><path d="M${p}V72H0Z" fill="${col(k)}" opacity=".14"/><path d="M${p}" fill="none" stroke="${col(k)}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
 $('now').innerHTML=S.map(([k,n])=>`<section class="card"><h2><span class="key" style="background:${col(k)}"></span>${k==='xang'?'Gasoline E10 RON 95‑III':n}</h2><b>${f(L[k])}</b><p><strong>${ar(L['c_'+k])}${f(Math.abs(L['c_'+k]))}</strong> since ${ds(P)}</p>${L[k+'2']?`<p>Zone 2: ${f(L[k+'2'])}</p>`:''}${spark(k)}</section>`).join('');
 $('base').innerHTML=R.slice(0,-1).filter(r=>r.xang).reverse().map(r=>`<option value="${r.d}">${dl(r)}</option>`).join('');$('base').value='2026-02-26';
+// Analysis: a summary from the data, and the price move beside each event note
+const why=k=>{const n=k==='dau'?'Diesel':'Gasoline',v=R.filter(r=>r.y===L.y&&r[k]),hi=v.reduce((a,b)=>b[k]>a[k]?b:a),lo=v.reduce((a,b)=>b[k]<=a[k]?b:a),c=L['c_'+k],s=Math.sign(c),pc=x=>Math.abs(x*100).toFixed(0)+'%';
+let j=R.length-2,run=0;const d=Math.sign(R[j]['c_'+k]);while(j>0&&d&&Math.sign(R[j]['c_'+k])===d){run++;j--}
+const t=s&&d&&s!==d&&run>1?`, after ${run} ${d<0?'falls':'rises'} in a row`:s&&s===d?`, the ${run+1===2?'second':run+1===3?'third':run+1+'th'} ${s<0?'fall':'rise'} in a row`:'';
+const h=L===hi?`This is the highest price of ${L.y}`:`It is ${pc(L[k]/hi[k]-1)} below the ${L.y} high of ${f(hi[k])} on ${ds(hi)}`,b=v[0]===L?'':Math.abs(L[k]/v[0][k]-1)<.005?' and about level with the first price of the year':` and ${pc(L[k]/v[0][k]-1)} ${L[k]<v[0][k]?'below':'above'} the first price of the year`;
+return`<p>${ar(c)}<b>${n}</b> ${s?`${s>0?'rose':'fell'} ${f(Math.abs(c))} VND/liter to ${f(L[k])}`:`stayed at ${f(L[k])} VND/liter`} on ${ds(L)}${t}. ${h}${b}.</p>`};
+$('sum').innerHTML=why('dau')+why('xang');
+document.querySelectorAll('.ev').forEach(e=>{const a=R.find(r=>r.d===e.dataset.from),z=R.find(r=>r.d===e.dataset.to);e.querySelector('.sub').textContent=`${ds(a)} to ${ds(z)}`;
+e.querySelector('.mv').innerHTML=S.map(([k])=>`<div>${k==='dau'?'Diesel':'Gasoline'}: ${f(a[k])} to ${f(z[k])} ${ar(z[k]-a[k])}${pct(Math.abs(z[k]/a[k]-1))}</div>`).join('')});
+document.querySelectorAll('[data-until]').forEach(e=>{e.hidden=Date.now()>Date.parse(e.dataset.until)});
 const T=[['Diesel 0.05S-II','dau'],['Gasoline E10 RON 95-III','xang']];
 // The three tables of the weekly email, also used by the export
 const report=b=>{const n=R[b.i+1],pr=(a,c)=>`${ds(a)} – ${ds(c)}`,ch=(x,y,k)=>y[k]-x[k];
