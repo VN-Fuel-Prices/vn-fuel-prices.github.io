@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vietnam Fuel Prices</title>
+<meta name="description" content="Retail diesel and gasoline prices in Vietnam, updated weekly, with charts and an Excel export.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17323a;--mute:#5a7077;--line:#e6eeef;--line2:#cfdadd;--dau:#1583d8;--xang:#f2643d;--sky:#e4f4fd;--pale:#f3fafe}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.card b{font-family:Lexend,"Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--sky);padding:14px 0 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap}
+nav,.tabs{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a,.tabs button{font:inherit;font-weight:500;color:var(--mute);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0;border:0;background:none;cursor:pointer}
+nav a[aria-current],.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:30px 0 8px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.25;margin:0;font-weight:600}
+h3{font-size:16px;line-height:1.4;margin:0;font-weight:600}
+.sub,#eff{color:var(--mute);margin:0;font-size:15px}#eff{font-size:16px}
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.card{background:#fff;border-radius:16px;padding:22px 24px 0;overflow:hidden}
+.card h2{font-size:16px;font-weight:500}
+.card b{display:block;font-size:clamp(34px,6.4vw,64px);line-height:1.15;font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:15px}.card strong{color:var(--ink);font-size:17px}
+.card svg{display:block;width:calc(100% + 48px);height:72px;margin:12px -24px 0}
+main section{padding-top:52px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap;margin-bottom:14px}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:8px}
+.leg{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;color:var(--mute)}
+label{font-size:15px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;margin-left:6px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.link{font:inherit;font-size:15px;min-height:44px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.dl{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}.dl:hover{opacity:.88}.dl:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--xang);outline-offset:3px}
+.ch{position:relative;margin-top:10px}.ch svg{display:block;width:100%;touch-action:pan-y}
+.ch text{font:13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--mute)}.ch text.v{fill:var(--ink);font-weight:600;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 4px 14px #17323a1f;white-space:nowrap}.tip div:first-child{color:var(--mute)}.tip b{margin-right:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{padding:14px 0 14px 16px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border:0;font-weight:500;font-size:14px;color:var(--mute);padding-block:6px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}tbody th{font-weight:600}
+td i{font-style:normal;color:var(--mute);font-size:14px;margin-left:4px}td.hi{font-weight:600}
+.scroll{overflow-x:auto}.scroll table{min-width:620px}#yt{min-width:440px;font-size:15px}#yt th,#yt td{padding:9px 0 9px 8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.none{color:var(--mute);padding:32px 0}
+.warn{background:#fff;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px;max-width:70ch}
+#flow h2{margin:44px 0 6px}#flow p{max-width:68ch;margin:0 0 10px}
+ol.st{list-style:none;margin:18px 0 0;padding:0;counter-reset:s}
+ol.st li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) 170px;gap:0 14px;padding-bottom:22px;position:relative}
+ol.st li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-weight:600;z-index:1;grid-row:1/3}
+ol.st li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--sky)}
+ol.st b{display:block;padding-top:5px}ol.st span{color:var(--mute);grid-column:2;font-size:15px}
+ol.st em{font-style:normal;font-size:14px;font-weight:600;padding-top:6px;grid-column:3;grid-row:1}
+em::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:2px solid var(--xang)}em.ok::before{background:var(--dau);border-color:var(--dau)}
+#flow ul,#flow ol.n{margin:0 0 10px;padding-left:22px;max-width:68ch}#flow li{margin-bottom:4px}
+footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:inherit}
+@media(max-width:800px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{padding-bottom:24px}h1{margin-top:16px}.now{gap:10px}.card{padding:14px 14px 0}.card h2{font-size:14px;min-height:3.1em}.card svg{width:calc(100% + 28px);margin-inline:-14px;height:44px}.card strong{font-size:16px}main section{padding-top:40px}.f label{flex:1 1 90px;display:grid}.f select{margin:0;width:100%}ol.st li{grid-template-columns:40px minmax(0,1fr)}ol.st em{grid-column:2;grid-row:auto}ol.st li::before{grid-row:1/4}}
+@media(max-width:600px){#rep{min-width:0;font-size:14px}#rep th,#rep td{padding-left:4px}#rep .key{margin-right:5px}#rep :is(th,td):nth-child(3){display:none}#rep thead th{font-size:13px}td i{display:block;margin:0;font-size:13px}.scroll #st{min-width:0;font-size:14px}#st th,#st td{padding-left:6px}.tabs{gap:0 16px}.tabs button{font-size:15px}}
+@media(max-width:600px){thead th{white-space:normal}#st td,#st th{font-size:13px}#rep td{font-size:13.5px}#rep td i,#st td i{font-size:12.5px}}
+</style></head><body>
+<header><div class="w"><div class="bar"><nav aria-label="Pages"><a href="#dashboard" id="t-dash">Dashboard</a><a href="#process" id="t-proc">How it updates</a></nav><button class="dl" id="dl" type="button" disabled>Export to Excel</button></div>
+<h1>Vietnam Fuel Prices</h1><p id="eff"></p><p>Last checked <time id="chk" datetime="2026-12-25"></time></p><p id="dls" class="sub" role="status"></p><div id="warn"></div>
+<div class="now" id="now"></div></div></header>
+<main class="w" id="price">
+<section><div class="head"><h2>What changed</h2><label for="base">Compare with base date <select id="base"></select></label></div>
+<div class="scroll"><table id="rep"></table></div></section>
+<section><div class="head"><h2 id="h1"></h2><div class="f" role="group" aria-label="Filters"><label>Year <select id="fy"></select></label><label>Quarter <select id="fq"></select></label><label>Month <select id="fm"></select></label><button type="button" class="link" id="fr">Reset</button></div></div>
+<p class="sub" id="fs" role="status" style="margin-bottom:12px"></p>
+<div id="none" class="none" hidden>No price changes in this period. Choose another year, quarter or month.</div>
+<div id="body"><div class="leg"></div><div class="ch" id="c1"></div><div class="scroll" style="margin-top:12px"><table id="st"></table></div>
+<div style="margin-top:44px"><h3>Look closer at this period</h3><div class="tabs" id="dt" role="group" aria-label="Chart"><button type="button" data-v="chg">Each price change</button><button type="button" data-v="avg">Average price</button><button type="button" data-v="gap">Diesel vs gasoline</button></div>
+<div id="v-chg" class="g2" style="margin-top:16px"><div><div class="leg"><span><span class="key" style="background:var(--dau)"></span>Diesel, change in VND/liter</span></div><div class="ch" id="c2"></div></div><div><div class="leg"><span><span class="key" style="background:var(--xang)"></span>Gasoline, change in VND/liter</span></div><div class="ch" id="c3"></div></div></div>
+<div id="v-avg" style="margin-top:16px"><p class="sub" id="h4"></p><div class="ch" id="c4"></div></div>
+<div id="v-gap" style="margin-top:16px"><p class="sub">Diesel price minus gasoline price, VND/liter. Above zero, diesel costs more.</p><div class="ch" id="c5"></div></div></div></div></section>
+<section><div class="head"><h2>This year against past years</h2><div class="tabs" id="yf" role="group" aria-label="Fuel"><button type="button" data-k="dau">Diesel</button><button type="button" data-k="xang">Gasoline</button></div></div>
+<div class="g2"><div><div class="leg" id="yl"></div><div class="ch" id="c7"></div></div><div class="scroll"><table id="yt"></table></div></div></section>
+</main>
+<article class="w" id="flow" hidden>
+<h2>How the page updates every Thursday</h2>
+<ol class="st">
+<li><b>15:00, Petrolimex publishes the new prices</b><span>On its press release page.</span></li>
+<li><b>After 16:00, Claude, an AI assistant, opens the press release list</b><span>It looks for every release newer than the last one on this page, so changes made on other days are picked up at the next check.</span></li>
+<li><b>Read the price table</b><span>Two rows are taken: Điêzen 0,05S Mức 2 (diesel) and Xăng E10 RON 95 Mức 3 (gasoline), for Zone 1 and Zone 2.</span></li>
+<li><b>Check the numbers</b><span>They are compared with prices in the news. If they differ, or no release is out yet, the page keeps the old prices.</span></li>
+<li><b>Update the page</b><span>The new prices go into every figure, chart, table and the Excel export. Reload the page to see them.</span></li>
+</ol>
+<p>Export to Excel gives every price since 2020, with charts.</p>
+</article>
+<footer><div class="w"><p>Source: <a id="src" href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
+<!-- One line per price change: [effective date, diesel zone 1, gasoline zone 1, diesel zone 2, gasoline zone 2]. Add new lines at the end. -->
+<script id="data" type="application/json">[
+["2020-01-15", 16540, null],
+["2020-01-30", 16130, null],
+["2020-02-14", 15170, null],
+["2020-02-29", 14780, null],
+["2020-03-15", 13030, null],
+["2020-03-29", 11250, null],
+["2020-04-13", 10820, null],
+["2020-04-28", 9940, null],
+["2020-05-13", 9850, null],
+["2020-05-28", 10740, null],
+["2020-06-12", 11510, null],
+["2020-06-27", 12110, null],
+["2020-07-13", 12110, null],
+["2020-07-28", 12390, null],
+["2020-08-12", 12200, null],
+["2020-08-27", 11960, null],
+["2020-09-11", 11510, null],
+["2020-09-26", 11120, null],
+["2020-10-12", 11120, null],
+["2020-10-27", 11210, null],
+["2020-11-11", 10830, null],
+["2020-11-26", 11430, null],
+["2020-12-11", 11890, null],
+["2020-12-26", 12370, null],
+["2021-01-11", 12640, null],
+["2021-01-26", 13040, null],
+["2021-02-10", 13040, null],
+["2021-02-25", 13840, null],
+["2021-03-12", 14400, null],
+["2021-03-27", 14240, null],
+["2021-04-12", 14140, null],
+["2021-04-27", 14320, null],
+["2021-05-12", 14770, null],
+["2021-05-27", 14770, null],
+["2021-06-11", 15440, null],
+["2021-06-26", 16110, null],
+["2021-07-12", 16530, null],
+["2021-07-27", 16370, null],
+["2021-08-11", 16170, null],
+["2021-08-26", 15660, null],
+["2021-09-10", 16020, null],
+["2021-09-25", 16580, null],
+["2021-10-11", 17540, null],
+["2021-10-26", 18710, null],
+["2021-11-10", 18710, null],
+["2021-11-25", 18380, null],
+["2021-12-10", 17330, null],
+["2021-12-25", 17570, null],
+["2022-01-11", 18230, null],
+["2022-01-21", 18900, null],
+["2022-02-11", 19860, null],
+["2022-02-21", 20800, null],
+["2022-03-01", 21310, null],
+["2022-03-11", 25260, null],
+["2022-03-21", 23630, null],
+["2022-04-01", 25080, null],
+["2022-04-12", 24380, null],
+["2022-04-21", 25350, null],
+["2022-05-04", 25530, null],
+["2022-05-11", 26650, null],
+["2022-05-23", 25550, null],
+["2022-06-01", 26390, null],
+["2022-06-13", 29020, null],
+["2022-06-21", 30010, null],
+["2022-07-01", 30410, null],
+["2022-07-11", 26590, null],
+["2022-07-21", 24850, null],
+["2022-08-01", 23900, null],
+["2022-08-11", 22900, null],
+["2022-08-22", 23750, null],
+["2022-09-05", 25180, null],
+["2022-09-12", 24180, null],
+["2022-09-21", 22530, null],
+["2022-10-03", 22200, null],
+["2022-10-11", 24180, null],
+["2022-11-01", 25070, null],
+["2022-11-11", 24980, null],
+["2022-11-21", 24800, null],
+["2022-12-01", 23210, null],
+["2022-12-12", 21670, null],
+["2022-12-21", 21600, null],
+["2023-01-03", 22150, null],
+["2023-01-11", 21630, null],
+["2023-01-30", 22520, null],
+["2023-02-13", 21560, null],
+["2023-02-21", 20800, null],
+["2023-03-01", 20250, null],
+["2023-03-13", 20500, null],
+["2023-03-21", 19300, null],
+["2023-04-03", 19430, null],
+["2023-04-11", 20140, null],
+["2023-04-21", 19390, null],
+["2023-05-04", 18250, null],
+["2023-05-11", 17650, null],
+["2023-05-22", 17950, null],
+["2023-06-01", 17940, null],
+["2023-06-12", 18020, null],
+["2023-06-21", 18170, null],
+["2023-07-01", 18160, null],
+["2023-07-11", 18610, null],
+["2023-07-21", 19500, null],
+["2023-08-01", 20610, null],
+["2023-08-11", 22420, null],
+["2023-08-21", 22350, null],
+["2023-09-05", 22640, null],
+["2023-09-11", 23050, null],
+["2023-09-21", 23590, null],
+["2023-10-02", 23590, null],
+["2023-10-11", 22410, null],
+["2023-10-23", 22480, null],
+["2023-11-01", 21940, null],
+["2023-11-13", 20880, null],
+["2023-11-23", 20280, null],
+["2023-11-30", 20190, null],
+["2023-12-07", 19720, null],
+["2023-12-14", 19010, null],
+["2023-12-21", 19520, null],
+["2023-12-28", 19780, null],
+["2024-01-04", 19360, 21910],
+["2024-01-11", 19700, 21930],
+["2024-01-18", 20190, 22480],
+["2024-01-25", 20370, 23400],
+["2024-02-01", 20990, 23260],
+["2024-02-15", 21360, 23910],
+["2024-02-22", 20910, 23590],
+["2024-02-29", 20770, 23920],
+["2024-03-07", 20470, 23550],
+["2024-03-13", 20540, 23540],
+["2024-03-21", 21010, 24280],
+["2024-03-28", 20690, 24810],
+["2024-04-04", 20980, 24800],
+["2024-04-11", 21610, 24820],
+["2024-04-17", 21440, 25230],
+["2024-04-25", 20710, 24910],
+["2024-05-02", 20600, 24950],
+["2024-05-09", 19840, 23540],
+["2024-05-16", 19870, 23130],
+["2024-05-23", 19830, 23210],
+["2024-05-30", 19740, 22510],
+["2024-06-06", 19420, 21970],
+["2024-06-13", 19640, 22230],
+["2024-06-20", 20360, 22460],
+["2024-06-27", 20680, 23010],
+["2024-07-04", 21170, 23550],
+["2024-07-11", 20830, 23290],
+["2024-07-18", 20500, 23170],
+["2024-07-25", 20190, 22880],
+["2024-08-01", 19870, 22600],
+["2024-08-08", 19140, 21670],
+["2024-08-15", 19230, 21850],
+["2024-08-22", 18770, 21310],
+["2024-08-29", 18470, 21100],
+["2024-09-05", 18090, 20820],
+["2024-09-12", 17160, 19630],
+["2024-09-19", 17040, 19760],
+["2024-09-26", 17500, 20510],
+["2024-10-03", 17400, 19800],
+["2024-10-10", 18500, 21060],
+["2024-10-17", 18320, 20960],
+["2024-10-24", 18050, 20890],
+["2024-10-31", 18140, 20500],
+["2024-11-07", 18910, 20850],
+["2024-11-14", 18570, 20600],
+["2024-11-21", 18500, 20520],
+["2024-11-28", 18770, 20850],
+["2024-12-05", 18380, 20560],
+["2024-12-12", 18250, 20590],
+["2024-12-19", 18730, 21000],
+["2024-12-26", 18630, 20540],
+["2025-01-02", 18750, 20740],
+["2025-01-09", 19240, 21010],
+["2025-01-16", 19780, 21220],
+["2025-01-23", 20190, 21140],
+["2025-02-01", 19240, 21000],
+["2025-02-06", 19050, 20920],
+["2025-02-13", 19070, 21070],
+["2025-02-20", 19060, 21330],
+["2025-02-27", 18950, 21110],
+["2025-03-06", 18330, 20400],
+["2025-03-13", 17890, 19640],
+["2025-03-20", 17890, 20080],
+["2025-03-27", 18210, 20420],
+["2025-04-03", 18470, 20910],
+["2025-04-10", 17240, 19200],
+["2025-04-17", 17030, 18850],
+["2025-04-24", 17520, 19630],
+["2025-05-05", 17350, 19580],
+["2025-05-08", 16800, 19170],
+["2025-05-15", 17220, 19590],
+["2025-05-22", 17310, 19530],
+["2025-05-29", 17130, 19560],
+["2025-06-05", 17420, 19690],
+["2025-06-12", 17700, 19960],
+["2025-06-19", 19150, 21240],
+["2025-06-26", 19700, 21500],
+["2025-07-01", 19340, 21110],
+["2025-07-03", 18400, 19900],
+["2025-07-10", 18830, 20090],
+["2025-07-17", 18790, 19920],
+["2025-07-24", 19120, 19700],
+["2025-07-31", 19060, 19840],
+["2025-08-07", 18800, 20070],
+["2025-08-14", 18070, 19880],
+["2025-08-21", 17900, 20090],
+["2025-08-28", 18350, 20360],
+["2025-09-04", 18470, 20430],
+["2025-09-11", 18640, 20400],
+["2025-09-18", 18700, 20600],
+["2025-09-25", 18650, 20160],
+["2025-10-02", 19030, 20200],
+["2025-10-09", 18600, 19720],
+["2025-10-16", 18420, 19900],
+["2025-10-23", 17880, 19720],
+["2025-10-30", 19200, 20480],
+["2025-11-06", 19320, 20410],
+["2025-11-13", 19860, 20570],
+["2025-11-20", 19820, 20540],
+["2025-11-27", 18800, 20000],
+["2025-12-04", 18380, 20460],
+["2025-12-11", 18150, 20080],
+["2025-12-18", 17470, 19620],
+["2025-12-25", 17250, 19000],
+["2025-12-31", 17250, 18910],
+["2026-01-08", 17060, 18560],
+["2026-01-15", 17280, 18710],
+["2026-01-22", 17700, 18630],
+["2026-01-29", 18170, 18840],
+["2026-02-05", 18450, 18880],
+["2026-02-12", 18460, 19290],
+["2026-02-20", 18520, 19150],
+["2026-02-26", 19270, 20150],
+["2026-03-05", 23030, 22340],
+["2026-03-07", 30230, 27040],
+["2026-03-10", 30710, 29120],
+["2026-03-11", 26470, 25240],
+["2026-03-12", 27020, 25570],
+["2026-03-19", 33420, 30690],
+["2026-03-24", 39660, 33840],
+["2026-03-25", 37890, 29950],
+["2026-03-26", 35440, 24330],
+["2026-04-02", 40820, 25550],
+["2026-04-03", 44780, 26970],
+["2026-04-08", 42840, 26530],
+["2026-04-09", 32960, 23540],
+["2026-04-16", 31040, 23760],
+["2026-04-21", 27850, 23040],
+["2026-04-23", 26690, 22880],
+["2026-04-29", 28170, 23750],
+["2026-05-07", 27490, 24350],
+["2026-05-14", 27220, 24070],
+["2026-05-21", 28760, 25540],
+["2026-05-28", 27650, 24150],
+["2026-06-04", 26860, 22330],
+["2026-06-11", 25870, 22060],
+["2026-06-18", 23530, 20750],
+["2026-06-25", 21860, 19910],
+["2026-07-01", 21860, 21200],
+["2026-07-02", 21170, 20410],
+["2026-07-09", 21740, 20000],
+["2026-07-16", 23320, 20550],
+["2026-07-23", 25760, 21430],
+["2026-07-30", 27620, 22850],
+["2026-08-06", 27540, 22320],
+["2026-08-13", 27230, 22110],
+["2026-08-20", 28540, 22660],
+["2026-08-27", 28080, 22600],
+["2026-09-03", 27740, 23270],
+["2026-09-10", 28480, 24230],
+["2026-09-17", 29940, 25630],
+["2026-09-24", 30490, 27080],
+["2026-10-01", 29710, 27180],
+["2026-10-08", 29120, 28250],
+["2026-10-15", 28800, 26720],
+["2026-10-22", 29250, 24910],
+["2026-10-29", 30240, 25730],
+["2026-11-01", 30240, 24150],
+["2026-11-03", 28870, 23230],
+["2026-11-05", 28690, 21150],
+["2026-11-12", 26820, 19840],
+["2026-11-19", 26340, 19100],
+["2026-11-26", 24960, 19050],
+["2026-12-03", 24780, 18580],
+["2026-12-10", 23800, 18730],
+["2026-12-17", 22180, 18040],
+["2026-12-24", 22350, 18630, 22790, 19000]
+]</script>
+<script>{
+const $=i=>document.getElementById(i),DAY=864e5,MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const R=JSON.parse($('data').textContent).map((r,i)=>{const[y,m,d]=r[0].split('-').map(Number);return{i,d:r[0],y,m,q:Math.ceil(m/3),day:d,t:Date.UTC(y,m-1,d),dau:r[1],xang:r[2],dau2:r[3],xang2:r[4]}});
+R.forEach((r,i)=>{const p=R[i-1];for(const k of['dau','xang']){r['c_'+k]=p&&r[k]&&p[k]?r[k]-p[k]:null;r['p_'+k]=r['c_'+k]===null?null:r['c_'+k]/p[k]}r.gap=r.xang?r.dau-r.xang:null});
+const S=[['dau','Diesel 0.05S-II'],['xang','Gasoline RON 95-III']],L=R.at(-1),P=R.at(-2),YS=[...new Set(R.map(r=>r.y))];
+const p2=n=>String(n).padStart(2,'0'),f=n=>n==null?'–':Math.round(n).toLocaleString('en-US'),sg=n=>n==null?'–':(n>0?'+':n<0?'−':'')+f(Math.abs(n));
+const dl=r=>`${p2(r.day)} ${MN[r.m-1]} ${r.y}`,ds=r=>`${p2(r.day)} ${MN[r.m-1]}`+(r.y===L.y?'':' '+r.y);
+const par=n=>n<0?`(${f(-n)})`:f(n),pct=n=>(n*100).toFixed(1).replace('-','−')+'%',ar=n=>n>0?'▲ ':n<0?'▼ ':'';
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,col=k=>`var(--${k})`,key=(c,n)=>`<span><span class="key" style="background:${c}"></span>${n}</span>`;
+const LEG=S.map(([k,n])=>key(col(k),n)).join('');document.querySelectorAll('.leg:empty:not(#yl)').forEach(e=>e.innerHTML=LEG);
+// Group price changes by month, quarter or year
+const group=(rows,by)=>{const M=new Map();for(const r of rows){const k=by==='y'?r.y:by==='q'?r.y*10+r.q:r.y*100+r.m;if(!M.has(k))M.set(k,[]);M.get(k).push(r)}
+return[...M.values()].map(a=>{const r=a[0],o={y:r.y,m:r.m,q:r.q,n:a.length,t:by==='y'?r.y:by==='q'?r.y*4+r.q:r.y*12+r.m,lab:by==='y'?''+r.y:by==='q'?`Q${r.q} ${r.y}`:`${MN[r.m-1]} ${r.y}`};for(const[k]of S){const v=a.map(x=>x[k]).filter(Boolean);o[k]=v.length?avg(v):null;o['hi_'+k]=v.length?Math.max(...v):null;o['lo_'+k]=v.length?Math.min(...v):null;o['end_'+k]=v.length?v.at(-1):null}return o})};
+
+// Header and report tables
+$('eff').textContent='Petrolimex retail prices in Zone 1, VND/liter, effective 15:00 on '+dl(L);
+const CK=$('chk').dateTime;$('chk').textContent=new Date(CK+'T00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+if(Date.now()-Date.parse(CK)>9*DAY)$('warn').innerHTML='<div class="warn">This page has not been checked for more than a week, so a newer price may be out. See the source link at the bottom of the page.</div>';
+$('src').href='https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi/petrolimex-dieu-chinh-gia-xang-dau-tu-15-gio-00-phut-ngay-'+L.d.split('-').reverse().join('-')+'.html';
+$('src').textContent='Petrolimex press release of '+dl(L);
+// Price cards, each with its last 12 months as a small area chart
+const spark=k=>{const v=R.filter(r=>r.t>L.t-366*DAY&&r[k]),lo=Math.min(...v.map(r=>r[k])),hi=Math.max(...v.map(r=>r[k])),a=v[0].t,p=v.map(r=>((r.t-a)/(L.t-a)*300).toFixed(1)+','+(66-(r[k]-lo)/(hi-lo)*60).toFixed(1)).join('L');return`<svg viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Price over the last 12 months"><path d="M${p}V72H0Z" fill="${col(k)}" opacity=".14"/><path d="M${p}" fill="none" stroke="${col(k)}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+$('now').innerHTML=S.map(([k,n])=>`<section class="card"><h2><span class="key" style="background:${col(k)}"></span>${k==='xang'?'Gasoline E10 RON 95‑III':n}</h2><b>${f(L[k])}</b><p><strong>${ar(L['c_'+k])}${f(Math.abs(L['c_'+k]))}</strong> since ${ds(P)}</p>${L[k+'2']?`<p>Zone 2: ${f(L[k+'2'])}</p>`:''}${spark(k)}</section>`).join('');
+$('base').innerHTML=R.slice(0,-1).filter(r=>r.xang).reverse().map(r=>`<option value="${r.d}">${dl(r)}</option>`).join('');$('base').value='2026-02-26';
+const T=[['Diesel 0.05S-II','dau'],['Gasoline E10 RON 95-III','xang']];
+// The three tables of the weekly email, also used by the export
+const report=b=>{const n=R[b.i+1],pr=(a,c)=>`${ds(a)} – ${ds(c)}`,ch=(x,y,k)=>y[k]-x[k];
+const chg=(a,c,d,e)=>[...T.map(([l,k])=>[l+' (VND)',[ch(a,c,k),0],[ch(d,e,k),0]]),...T.map(([l,k])=>[l+' (%)',[ch(a,c,k)/a[k],1],[ch(d,e,k)/d[k],1]])];
+const same=b===P;return[{h:['Item',ds(b),...(same?[]:[ds(P)]),ds(L)],r:T.map(([l,k])=>[l+' (VND)',[b[k],2],...(same?[]:[[P[k],2]]),[L[k],2]])},{h:['Weekly change',pr(b,n),pr(P,L)],r:chg(b,n,P,L)},{h:['Change from base rate',pr(b,n),pr(b,L)],r:chg(b,n,b,L)}]};
+const rep=()=>{const b=R.find(r=>r.d===$('base').value),c=(x,k)=>`${ar(L[k]-x[k])}${f(Math.abs(L[k]-x[k]))} <i>${pct(L[k]/x[k]-1)}</i>`;
+$('rep').innerHTML=`<thead><tr><th>VND/liter</th><th>Base price<br>${ds(b)}</th><th>Last price<br>${ds(P)}</th><th>New price<br>${ds(L)}</th><th>Weekly<br>change</th><th>Change from<br>base</th></tr></thead><tbody>${S.map(([k])=>`<tr><th><span class="key" style="background:${col(k)}"></span>${k==='dau'?'Diesel':'Gasoline'}</th><td>${f(b[k])}</td><td>${f(P[k])}</td><td class="hi">${f(L[k])}</td><td class="hi">${c(P,k)}</td><td class="hi">${c(b,k)}</td></tr>`).join('')}</tbody>`};
+$('base').onchange=rep;rep();
+
+// Charts
+const nice=(lo,hi)=>{const s=[50,100,200,500,1e3,2e3,5e3,1e4,2e4].find(s=>(hi-lo)/s<=7)||5e4;return[Math.floor(lo/s)*s,Math.ceil(hi/s)*s,s]};
+const ax=(s,v)=>v===0?'0':s%1e3?f(v).replace('-','−'):(v/1e3+'k').replace('-','−');
+function base(el,H,lo,hi,st,l,r,t,b,label){const W=el.clientWidth,Y=q=>t+(hi-q)/(hi-lo)*(H-t-b);let s='';for(let q=lo;q<=hi+1;q+=st)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(q)}" y2="${Y(q)}" stroke="${q===0?'var(--mute)':'var(--line)'}"/><text x="${l-8}" y="${Y(q)+4}" text-anchor="end">${ax(st,q)}</text>`;return{W,Y,s}}
+function mount(el,W,H,s,label,n,xs,show){el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${label}. Use the left and right arrow keys to read values.">${s}<g class="h" hidden></g></svg><div class="tip" hidden></div>`;
+const g=el.querySelector('.h'),tip=el.querySelector('.tip'),svg=el.firstChild;let cur=n-1;
+const go=i=>{cur=i;const[m,h]=show(i);g.removeAttribute('hidden');g.innerHTML=m;tip.hidden=false;tip.innerHTML=h;const x=xs[i];tip.style.left=Math.min(W-tip.offsetWidth,Math.max(0,x>W/2?x-tip.offsetWidth-12:x+12))+'px'},hide=()=>{g.setAttribute('hidden','');tip.hidden=true};
+svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let m=0;for(let i=1;i<n;i++)if(Math.abs(xs[i]-x)<Math.abs(xs[m]-x))m=i;go(m)};
+svg.onpointerleave=svg.onblur=hide;svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(Math.min(n-1,Math.max(0,cur+k)))}}}
+const tick=(xs,labs,W,H,min,r)=>{let lx=-99,s='';xs.forEach((x,i)=>{if(!labs[i]||x-lx<min||x>W-r)return;lx=x;s+=`<text x="${x}" y="${H-8}" text-anchor="middle">${labs[i]}</text>`});return s};
+// rows need t; se = [key, name, colour, width]; o: {H, brk, dots, labels, title, ticks, sub, label}
+function line(el,rows,se,o){const v=rows.flatMap(r=>se.map(s=>r[s[0]])).filter(x=>x!=null);if(!v.length){el.innerHTML='<p class="none">No gasoline prices in this period.</p>';return}
+const pad=(Math.max(...v)-Math.min(...v))*.08+100;let[lo,hi,st]=nice(Math.min(...v)-pad,Math.max(...v)+pad);if(o.zero){[lo,hi,st]=nice(Math.min(0,...v),Math.max(0,...v))}
+const l=52,r=30,t=22,b=30,H=o.H,{W,Y,s:s0}=base(el,H,lo,hi,st,l,r,t,b),a=rows[0].t,z=Math.max(rows.at(-1).t,a+1),X=q=>rows.length===1?(l+W-r)/2:l+(q-a)/(z-a)*(W-l-r);let s=s0;
+const tk=o.ticks(rows,W);s+=tick(tk.map(x=>Math.max(l+16,X(x[0]))),tk.map(x=>x[1]),W,H,70,8);
+for(const[k,,c,w]of se){let p='',on=false;rows.forEach((x,i)=>{if(x[k]==null){on=false;return}if(on&&o.brk&&o.brk(rows[i-1],x))on=false;p+=(on?'L':'M')+X(x.t).toFixed(1)+','+Y(x[k]).toFixed(1);on=true});s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w||2.5}" stroke-linejoin="round"/>`;{const v=rows.filter(x=>x[k]!=null);s+=(rows.length<16&&!o.plain?v:o.labels?v.slice(-1):[]).map(x=>`<circle cx="${X(x.t)}" cy="${Y(x[k])}" r="4" fill="${c}"/>`).join('')}}
+if(o.labels){const box=[],put=(i,k,up)=>{if(rows[i][k]==null)return;const tx=f(rows[i][k]),w=tx.length*8,x=Math.min(W-w/2-2,Math.max(l+w/2,X(rows[i].t))),y=Y(rows[i][k])+(up?-11:21);if(y>H-b-2||y<12)return;const B=[x-w/2-3,y-13,x+w/2+3,y+3];if(box.some(q=>B[0]<q[2]&&B[2]>q[0]&&B[1]<q[3]&&B[3]>q[1]))return;for(const j of se)for(const p of rows)if(p[j[0]]!=null&&!(p===rows[i]&&j[0]===k)){const px=X(p.t),py=Y(p[j[0]]);if(px>B[0]&&px<B[2]&&py>B[1]&&py<B[3])return}box.push(B);s+=`<text class="v" x="${x}" y="${y}" text-anchor="middle">${tx}</text>`};
+const n=rows.length-1,up=!(rows[n].dau<rows[n].xang);put(n,'dau',up);put(n,'xang',!up);// label only the highest and lowest price of each fuel
+for(const hi of[true,false])for(const[k]of se){const v=rows.map((p,i)=>[p[k],i]).filter(q=>q[0]!=null);if(v.length)put(v.reduce((p,q)=>(hi?q[0]>p[0]:q[0]<p[0])?q:p)[1],k,hi)}}
+const xs=rows.map(x=>X(x.t));mount(el,W,H,s,o.label,rows.length,xs,i=>{const p=rows[i],x=xs[i];return[`<line x1="${x}" x2="${x}" y1="${t}" y2="${H-b}" stroke="var(--mute)"/>`+se.filter(q=>p[q[0]]!=null).map(([k,,c])=>`<circle cx="${x}" cy="${Y(p[k])}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`).join(''),`<div>${o.title(p)}</div>`+se.filter(q=>p[q[0]]!=null).map(([k,nm,c])=>`<div><span class="key" style="background:${c}"></span><b>${f(p[k]).replace('-','−')}</b>${o.sub?o.sub(p,k):nm}</div>`).join('')]})}
+function bars(el,rows,se,o){const v=rows.flatMap(r=>se.map(s=>r[s[0]])).filter(x=>x!=null);if(!v.length){el.innerHTML='<p class="none">No gasoline prices in this period.</p>';return}
+const[lo,hi,st]=nice(Math.min(0,...v),Math.max(0,...v)||100),l=52,r=8,t=18,b=30,H=o.H,{W,Y,s:s0}=base(el,H,lo,hi,st,l,r,t,b),B=(W-l-r)/rows.length,g=B>12?2:0,bw=Math.max(1,Math.min(44,(B*.78-g*(se.length-1))/se.length)),xs=rows.map((_,i)=>l+B*(i+.5));let s=s0;
+rows.forEach((p,i)=>se.forEach(([k,,c],j)=>{if(p[k]==null)return;const x=xs[i]-(bw*se.length+g*(se.length-1))/2+j*(bw+g),y0=Y(0),y=Y(p[k]),h=Math.abs(y-y0),q=Math.min(4,bw/2,h),d=y<y0?-1:1;s+=`<path fill="${c}" d="M${x},${y0}V${y-d*q}Q${x},${y} ${x+q},${y}H${x+bw-q}Q${x+bw},${y} ${x+bw},${y-d*q}V${y0}Z"/>`;if(o.val&&bw>=33)s+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" style="font-size:12px;fill:var(--ink)">${(p[k]/1e3).toFixed(1)}k</text>`}));
+s+=tick(xs,rows.map(o.x),W,H,64,24);mount(el,W,H,s,o.label,rows.length,xs,i=>[`<rect x="${xs[i]-B/2}" y="${t}" width="${B}" height="${H-t-b}" fill="var(--ink)" opacity=".07"/>`,`<div>${o.title(rows[i])}</div>`+se.filter(q=>rows[i][q[0]]!=null).map(([k,nm,c])=>`<div><span class="key" style="background:${c}"></span><b>${o.val?f(rows[i][k]):sg(rows[i][k])}</b>${o.val?nm:pct(rows[i]['p'+k.slice(1)])}</div>`).join('')])}
+const mticks=(rows,W)=>{const o=[],a=rows[0].t,z=rows.at(-1).t,d=new Date(a),n=(z-a)/DAY/30.4,st=[1,2,3,6,12].find(k=>n/k<=(W-80)/72)||12;let y=d.getUTCFullYear(),m=d.getUTCMonth();if(n<2.2){let q=-1e9;for(const r of rows)if(r.t-q>(z-a)/Math.max(1,(W-80)/80)){q=r.t;o.push([r.t,`${r.day} ${MN[r.m-1]}`])}return o}if(d.getUTCDate()>12)m++;m=Math.ceil(m/st)*st;for(;;m+=st){const q=Date.UTC(y,m,1),u=new Date(q);if(q>z)break;o.push([q,`${MN[u.getUTCMonth()]} ${u.getUTCFullYear()}`])}return o};
+const SE=S.map(([k,n])=>[k,n,col(k)]),sub=(p,k)=>p['c_'+k]===null?'':sg(p['c_'+k])+' vs previous';
+
+// Filters
+const opt=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+opt('fy',[['','All'],...[...YS].reverse().map(y=>[y,y])]);opt('fq',[['','All'],...[1,2,3,4].map(q=>[q,`Q${q} (${MN[q*3-3]}–${MN[q*3-1]})`])]);opt('fm',[['','All'],...MN.map((m,i)=>[i+1,m])]);
+const DEF=''+[...YS].reverse().find(y=>R.filter(r=>r.y===y).length>7);let yk='dau',dv='chg';
+const pick=()=>R.filter(r=>(!$('fy').value||r.y==$('fy').value)&&(!$('fq').value||r.q==$('fq').value)&&(!$('fm').value||r.m==$('fm').value));
+const head=(a,b)=>`<thead><tr><th>${a}</th>${b.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`;
+function draw(){const w=pick(),y=$('fy').value,q=$('fq').value,m=$('fm').value,nm=[m?MN[m-1]:q?'Q'+q:'',y||(m||q?'of every year':'all years')].filter(Boolean).join(' ');
+$('body').hidden=!w.length;$('none').hidden=!!w.length;$('fs').textContent=w.length?`${w.length} price change${w.length>1?'s':''}, ${dl(w[0])} to ${dl(w.at(-1))}`:'';if(!w.length)return;
+$('h1').textContent='Prices in '+(nm==='all years'?'all years':nm);
+$('v-chg').hidden=dv!=='chg';$('v-avg').hidden=dv!=='avg';$('v-gap').hidden=dv!=='gap';document.querySelectorAll('#dt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===dv));
+line($('c1'),w,SE,{H:innerWidth<600?300:380,brk:(a,b)=>b.i-a.i>1,labels:1,title:dl,ticks:mticks,sub,label:'Fuel price, '+nm});
+$('st').innerHTML=head('VND/liter',['Average','Highest','Lowest','Change over period'])+'<tbody>'+S.map(([k,n])=>{const v=w.filter(r=>r[k]);if(!v.length)return`<tr><th>Gasoline</th><td colspan="4">No data before 2024</td></tr>`;const hi=v.reduce((a,b)=>b[k]>a[k]?b:a),lo=v.reduce((a,b)=>b[k]<a[k]?b:a),a=v[0],z=v.at(-1);return`<tr><th><span class="key" style="background:${col(k)}"></span>${k==='dau'?'Diesel':'Gasoline'}</th><td>${f(avg(v.map(r=>r[k])))}</td><td>${f(hi[k])} <i>${ds(hi)}</i></td><td>${f(lo[k])} <i>${ds(lo)}</i></td><td>${ar(z[k]-a[k])}${f(Math.abs(z[k]-a[k]))} <i>${pct(z[k]/a[k]-1)}</i></td></tr>`}).join('')+'</tbody>';
+const bo={H:280,x:r=>`${r.day} ${MN[r.m-1]}`+(y?'':` ${r.y%100}`),title:dl};
+if(dv==='chg'){bars($('c2'),w,[['c_dau','Diesel',col('dau')]],{...bo,label:'Diesel change at each adjustment, '+nm});bars($('c3'),w,[['c_xang','Gasoline',col('xang')]],{...bo,label:'Gasoline change at each adjustment, '+nm})}
+const mo=group(w,'m'),qu=mo.length>24,G=qu?group(w,'q'):mo;$('h4').textContent=`Average price by ${qu?'quarter':'month'}, VND/liter`;if(dv==='avg')bars($('c4'),G,SE,{H:320,val:1,x:g=>g.lab,title:g=>g.lab,label:$('h4').textContent});
+if(dv==='gap')line($('c5'),w,[['gap','diesel minus gasoline','var(--mute)']],{H:320,zero:1,brk:(a,b)=>b.i-a.i>1,title:dl,ticks:mticks,label:'Diesel price minus gasoline price, '+nm});}
+$('fy').onchange=draw;$('fq').onchange=()=>{const q=+$('fq').value,m=+$('fm').value;if(q&&m&&Math.ceil(m/3)!==q)$('fm').value='';draw()};$('fm').onchange=()=>{const q=+$('fq').value,m=+$('fm').value;if(q&&m&&Math.ceil(m/3)!==q)$('fq').value='';draw()};
+$('dt').onclick=e=>{const v=e.target.dataset.v;if(v){dv=v;draw()}};$('fr').onclick=()=>{$('fy').value=DEF;$('fq').value=$('fm').value='';draw()};$('fy').value=DEF;
+
+// Compare years
+const GM=group(R,'m'),GY=group(R,'y'),YC={[L.y]:0,[L.y-1]:1,[L.y-2]:2};
+function years(){const yy=YS.filter(y=>y>L.y-3&&GM.some(g=>g.y===y&&g[yk])),c=y=>YC[y]===0?col(yk):YC[y]===1?'var(--ink)':YC[y]===2?'#8fa3a9':'var(--line2)',rows=MN.map((n,i)=>{const o={t:i,n};for(const y of yy)o['y'+y]=GM.find(g=>g.y===y&&g.m===i+1)?.[yk]??null;return o});
+document.querySelectorAll('#yf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===yk));
+const g=yy.filter(y=>YC[y]===undefined);$('yl').innerHTML=yy.filter(y=>YC[y]!==undefined).reverse().map(y=>key(c(y),y)).join('')+(g.length?key('var(--line2)',g[0]+'–'+g.at(-1)):'');
+line($('c7'),rows,yy.map(y=>['y'+y,''+y,c(y),YC[y]===0?3:2]),{H:320,plain:1,title:r=>r.n+', monthly average',ticks:r=>r.map(x=>[x.t,x.n]),label:'Monthly average price by year'});
+$('yt').innerHTML=head('Year',['Average','Highest','Lowest'])+'<tbody>'+[...GY].reverse().filter(g=>g[yk]).map(g=>`<tr><th>${g.lab}</th><td class="${g.y===L.y?'hi':''}">${f(g[yk])}</td><td>${f(g['hi_'+yk])}</td><td>${f(g['lo_'+yk])}</td></tr>`).join('')+'</tbody>'}
+$('yf').onclick=e=>{if(e.target.dataset.k){yk=e.target.dataset.k;years()}};
+const tab=()=>{const q=location.hash==='#process';$('flow').hidden=!q;$('price').hidden=q;for(const[i,on]of[['t-dash',!q],['t-proc',q]])on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current')};addEventListener('hashchange',tab);tab();
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('price').clientWidth;if(w&&w!==lw){lw=w;requestAnimationFrame(()=>{draw();years()})}});ro.observe($('price'));
+
+// Excel export: ExcelJS writes the sheets, then JSZip adds native Excel charts to the first sheet
+const LIB=['lib/exceljs.min.js','lib/jszip.min.js'];
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.append(s)});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),colL=n=>String.fromCharCode(64+n),serial=r=>r.t/DAY+25569;
+const COL={dau:'1583D8',xang:'F2643D',gap:'5A7077'};
+// c: {title, type:'line'|'bar', sheet, r0, r1, x:[col, isDate, values], se:[[name, col, colour, values]], fmt, low}
+const chartXml=c=>{const ref=k=>`'${c.sheet}'!$${colL(k)}$${c.r0}:$${colL(k)}$${c.r1}`,n=c.r1-c.r0+1,pts=v=>`<c:ptCount val="${n}"/>`+v.map((x,i)=>x==null?'':`<c:pt idx="${i}"><c:v>${esc(x)}</c:v></c:pt>`).join('');
+const txt=(z,b)=>`<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${z}" b="${b}"><a:solidFill><a:srgbClr val="404055"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>`;
+const cat=c.x[1]?`<c:cat><c:numRef><c:f>${ref(c.x[0])}</c:f><c:numCache><c:formatCode>dd\\ mmm\\ yyyy</c:formatCode>${pts(c.x[2])}</c:numCache></c:numRef></c:cat>`:`<c:cat><c:strRef><c:f>${ref(c.x[0])}</c:f><c:strCache>${pts(c.x[2])}</c:strCache></c:strRef></c:cat>`;
+const ser=c.se.map(([nm,k,clr,v],i)=>`<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:strRef><c:f>'${c.sheet}'!$${colL(k)}$1</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>${esc(nm)}</c:v></c:pt></c:strCache></c:strRef></c:tx>`+(c.type==='line'?`<c:spPr><a:ln w="22225" cap="rnd"><a:solidFill><a:srgbClr val="${clr}"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="none"/></c:marker>`:`<c:spPr><a:solidFill><a:srgbClr val="${clr}"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>`)+cat+`<c:val><c:numRef><c:f>${ref(k)}</c:f><c:numCache><c:formatCode>#,##0</c:formatCode>${pts(v)}</c:numCache></c:numRef></c:val>`+(c.type==='line'?'<c:smooth val="0"/>':'')+'</c:ser>').join('');
+const line='<c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9DAE3"/></a:solidFill></a:ln></c:spPr>',date=c.x[1]&&c.type==='line';
+const plot=c.type==='line'?`<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${ser}<c:marker val="1"/><c:axId val="111"/><c:axId val="222"/></c:lineChart>`:`<c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>${ser}<c:gapWidth val="60"/><c:axId val="111"/><c:axId val="222"/></c:barChart>`;
+const cx=`<c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="${c.fmt||'General'}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>${line}${txt(900,0)}<c:crossAx val="222"/><c:crosses val="autoZero"/>`;
+return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1300" b="1"/></a:pPr><a:r><a:rPr lang="en-US" sz="1300" b="1"><a:solidFill><a:srgbClr val="17323A"/></a:solidFill></a:rPr><a:t>${esc(c.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${plot}${date?`<c:dateAx>${cx}<c:auto val="1"/><c:lblOffset val="100"/><c:baseTimeUnit val="days"/><c:majorUnit val="${c.unit}"/><c:majorTimeUnit val="months"/></c:dateAx>`:`<c:catAx>${cx}<c:auto val="0"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>`}<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/>${c.low?`<c:min val="${c.low}"/>`:''}</c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines>${line}</c:majorGridlines><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${txt(900,0)}<c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="${date?'midCat':'between'}"/></c:valAx></c:plotArea>${c.se.length>1?`<c:legend><c:legendPos val="t"/><c:overlay val="0"/>${txt(1000,0)}</c:legend>`:''}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>`};
+async function workbook(){
+const B=new ExcelJS.Workbook(),NAVY='FF17323A',edge={style:'thin',color:{argb:'FFD9DAE3'}},box={top:edge,left:edge,bottom:edge,right:edge};
+const hd=(row,a,b)=>{for(let c=a;c<=b;c++){const x=row.getCell(c);x.font={name:'Calibri',size:11,bold:true,color:{argb:'FFFFFFFF'}};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:NAVY}};x.alignment={horizontal:c===a?'left':'center',vertical:'middle',wrapText:true};x.border=box}};
+const sheet=(name,cols,rows,frozen=true)=>{const w=B.addWorksheet(name,{views:frozen?[{state:'frozen',ySplit:1}]:[]});w.columns=cols.map(([header,width,numFmt])=>({header,width,style:numFmt?{numFmt}:{}}));w.addRows(rows);hd(w.getRow(1),1,cols.length);w.getRow(1).height=32;w.autoFilter={from:{row:1,column:1},to:{row:rows.length+1,column:cols.length}};return w};
+const D=B.addWorksheet('Dashboard',{views:[{showGridLines:false}]}),N='#,##0',NC='+#,##0;-#,##0;0',PC='+0.0%;-0.0%;0.0%',DT='dd mmm yyyy',day=r=>new Date(r.t);
+D.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+D.getColumn(1).width=34;for(let c=2;c<=14;c++)D.getColumn(c).width=15;
+D.getCell('A1').value='Vietnam Fuel Prices';D.getCell('A1').font={name:'Calibri',bold:true,size:20,color:{argb:NAVY}};
+D.getCell('A2').value=`Petrolimex retail price, Zone 1, VND/liter, VAT included. Latest price effective 15:00 on ${dl(L)}.`;D.getCell('A2').font={name:'Calibri',size:11,color:{argb:'FF62647A'}};
+let r=4;for(const t of report(R.find(x=>x.d===$('base').value))){const h=D.getRow(r);t.h.forEach((x,i)=>h.getCell(i+1).value=x);h.height=32;hd(h,1,t.h.length);t.r.forEach((x,j)=>{const w=D.getRow(r+1+j);w.getCell(1).value=x[0];w.getCell(1).font={name:'Calibri',size:11,bold:true};w.getCell(1).border=box;x.slice(1).forEach(([v,m],i)=>{const c=w.getCell(i+2);c.value=v;c.numFmt=m===2?N:m?'0.0%;-0.0%':'#,##0;(#,##0)';c.border=box;c.alignment={horizontal:'right'};c.font={name:'Calibri',size:11,bold:i===x.length-2}})});r+=t.r.length+2}
+const top=r;
+sheet('All data',[['Date',14,DT],['Diesel 0.05S-II',14,N],['Gasoline RON 95-III',14,N],['Diesel change',13,NC],['Gasoline change',13,NC],['Diesel change %',13,PC],['Gasoline change %',13,PC],['Diesel minus gasoline',14,NC],['Year',9],['Quarter',10],['Month',9]],R.map(x=>[day(x),x.dau,x.xang,x.c_dau,x.c_xang,x.p_dau,x.p_xang,x.gap,x.y,'Q'+x.q,MN[x.m-1]]));
+const GQ=group(R,'q'),sum=(name,first,G)=>sheet(name,[[first,14],['Diesel average',13,N],['Gasoline average',13,N],['Diesel high',13,N],['Diesel low',13,N],['Gasoline high',13,N],['Gasoline low',13,N],['Price changes',11]],G.map(g=>[g.lab,...[g.dau,g.xang].map(v=>v&&Math.round(v)),g.hi_dau,g.lo_dau,g.hi_xang,g.lo_xang,g.n]));
+sum('Monthly','Month',GM);sum('Quarterly','Quarter',GQ);sum('Yearly','Year',GY);
+// Sheet and column names below, trailing spaces included, must match the Power BI queries
+const A=R.filter(x=>x.xang);sheet('Price',[['Date',14,DT],['Diesel 0.05S-II ',14,N],['Fuel RON 95-III ',14,N],['Diesel change',13,NC],['Fuel change',13,NC],['% Diesel',11,PC],['% Fuel',11,PC]],A.map(x=>[day(x),x.dau,x.xang,x.c_dau,x.c_xang,x.p_dau,x.p_xang]));
+for(const y of YS.filter(y=>y>=2026))sheet(''+y,[['Day',14,DT],['Diezel 0.05S-II (vnd/litter)',16,N],['Fuel RON 95-III (vnd/litter)',16,N],['Column1',10]],R.filter(x=>x.y===y).map(x=>[day(x),x.dau,x.xang,['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(x.t).getUTCDay()]]));
+const dt=(title,type,a,ks,o)=>({title,type,sheet:'All data',r0:a[0].i+2,r1:a.at(-1).i+2,x:[1,1,a.map(serial)],se:ks.map(([n,c,k,q])=>[n,c,COL[q],a.map(x=>x[k])]),fmt:'mmm yyyy',unit:1,...o});
+const PR=[['Diesel 0.05S-II',2,'dau','dau'],['Gasoline RON 95-III',3,'xang','xang']],CY=R.filter(x=>x.y==DEF),mm=GM.slice(-24),im=GM.length-mm.length;
+const gr=(title,sh,G,off)=>({title,type:'bar',sheet:sh,r0:off+2,r1:off+G.length+1,x:[1,0,G.map(g=>g.lab)],se:[['Diesel average',2,COL.dau,G.map(g=>g.dau&&Math.round(g.dau))],['Gasoline average',3,COL.xang,G.map(g=>g.xang&&Math.round(g.xang))]]});
+const C=[dt(`Fuel price in ${DEF} (VND/liter)`,'line',CY,PR,{low:10000}),dt('Fuel price since 2024 (VND/liter)','line',A,PR,{low:10000,unit:3}),dt('Fuel price since 2020 (VND/liter)','line',R,PR,{unit:6}),dt(`Change at each adjustment in ${DEF} (VND/liter)`,'bar',CY,[['Diesel change',4,'c_dau','dau'],['Gasoline change',5,'c_xang','xang']],{fmt:'dd mmm'}),gr('Average price by month, last 24 months (VND/liter)','Monthly',mm,im),gr('Average price by year (VND/liter)','Yearly',GY,0),dt('Diesel price minus gasoline price since 2024 (VND/liter)','line',A,[['Diesel minus gasoline',8,'gap','gap']],{unit:3})];
+const Z=await JSZip.loadAsync(await B.xlsx.writeBuffer()),X='http://schemas.openxmlformats.org',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT=X+'/officeDocument/2006/relationships';
+const pos=[[0,4],[5,11]];// two charts a row
+const an=C.map((c,i)=>{const[a,b]=pos[i%2],y=top+Math.floor(i/2)*21;return`<xdr:twoCellAnchor><xdr:from><xdr:col>${a}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${y}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>${b+1}</xdr:col><xdr:colOff>-90000</xdr:colOff><xdr:row>${y+20}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${i+2}" name="Chart ${i+1}" descr="${esc(c.title)}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="${X}/drawingml/2006/chart"><c:chart xmlns:c="${X}/drawingml/2006/chart" r:id="rId${i+1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`.replace('>-90000<','>0<')}).join('');
+Z.file('xl/drawings/drawing1.xml',`${H}<xdr:wsDr xmlns:xdr="${X}/drawingml/2006/spreadsheetDrawing" xmlns:a="${X}/drawingml/2006/main" xmlns:r="${RT}">${an}</xdr:wsDr>`);
+Z.file('xl/drawings/_rels/drawing1.xml.rels',`${H}<Relationships xmlns="${X}/package/2006/relationships">${C.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RT}/chart" Target="../charts/chart${i+1}.xml"/>`).join('')}</Relationships>`);
+C.forEach((c,i)=>Z.file(`xl/charts/chart${i+1}.xml`,chartXml(c)));
+Z.file('xl/worksheets/_rels/sheet1.xml.rels',`${H}<Relationships xmlns="${X}/package/2006/relationships"><Relationship Id="rId1" Type="${RT}/drawing" Target="../drawings/drawing1.xml"/></Relationships>`);
+const ed=async(p,fn)=>Z.file(p,fn(await Z.file(p).async('string')));
+await ed('xl/worksheets/sheet1.xml',x=>x.replace('</worksheet>',`<drawing xmlns:r="${RT}" r:id="rId1"/></worksheet>`));
+await ed('[Content_Types].xml',x=>x.replace('</Types>',`<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>${C.map((_,i)=>`<Override PartName="/xl/charts/chart${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>`).join('')}</Types>`));
+return Z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+(async()=>{let d=null;const host=!!window.claude;if(host)try{d=await claude.use('downloads')}catch{}
+if(host&&!d){$('dls').textContent='Export is not available in this view.';return}
+$('dl').disabled=false;$('dl').onclick=async()=>{const say=t=>$('dls').textContent=t;$('dl').disabled=true;say('Preparing the file…');
+try{if(!window.ExcelJS)await load(LIB[0]);if(!window.JSZip)await load(LIB[1]);const data=await workbook(),filename=`Vietnam fuel prices ${L.d}.xlsx`;
+if(d)await d.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}say('Excel file ready.')}catch(e){console.error(e);say('The file was not saved. Please try again.')}$('dl').disabled=false}})();
+
+}
+</script></body></html>
