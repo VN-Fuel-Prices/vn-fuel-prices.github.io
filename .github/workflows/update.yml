@@ -1,0 +1,31 @@
+name: Update prices
+
+# Every day at 15:37 and 18:07 in Vietnam. Petrolimex usually changes prices on Thursday at 15:00.
+on:
+  schedule:
+    - cron: "37 8 * * *"
+    - cron: "7 11 * * *"
+  workflow_dispatch:
+  push:
+    paths: [tools/fetch.py, .github/workflows/update.yml]
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html backup
+          git diff --cached --quiet && exit 0
+          git commit -m "Update prices"
+          git push
