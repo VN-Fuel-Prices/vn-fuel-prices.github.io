@@ -79,7 +79,7 @@ main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.sc
 <section><div class="head"><h2>This year against past years</h2><div class="tabs" id="yf" role="group" aria-label="Fuel"><button type="button" data-k="dau">Diesel</button><button type="button" data-k="xang">Gasoline</button></div></div>
 <div class="g2"><div><div class="leg" id="yl"></div><div class="ch" id="c7"></div></div><div class="scroll"><table id="yt"></table></div></div></section>
 </main>
-<footer><div class="w"><p>Source: <a id="src" href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
+<footer><div class="w"><p>Source: <a href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
 <!-- One line per price change: [effective date, diesel zone 1, gasoline zone 1, diesel zone 2, gasoline zone 2]. Add new lines at the end. -->
 <script id="data" type="application/json">[
 ["2020-01-15", 16540, null],
@@ -386,8 +386,6 @@ return[...M.values()].map(a=>{const r=a[0],o={y:r.y,m:r.m,q:r.q,n:a.length,t:by=
 $('eff').textContent='Petrolimex retail prices in Zone 1, VND/liter, effective 15:00 on '+dl(L);
 const CK=$('chk').dateTime;$('chk').textContent=new Date(CK+'T00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 if(Date.now()-Date.parse(CK)>3*DAY)$('warn').innerHTML='<div class="warn">This page has not been checked for more than three days, so a newer price may be out. See the source link at the bottom of the page.</div>';
-$('src').href='https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi/petrolimex-dieu-chinh-gia-xang-dau-tu-15-gio-00-phut-ngay-'+L.d.split('-').reverse().join('-')+'.html';
-$('src').textContent='Petrolimex press release of '+dl(L);
 // Price cards, each with its last 12 months as a small area chart
 const spark=k=>{const v=R.filter(r=>r.t>L.t-366*DAY&&r[k]),lo=Math.min(...v.map(r=>r[k])),hi=Math.max(...v.map(r=>r[k])),a=v[0].t,p=v.map(r=>((r.t-a)/(L.t-a)*300).toFixed(1)+','+(66-(r[k]-lo)/(hi-lo)*60).toFixed(1)).join('L');return`<svg viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Price over the last 12 months"><path d="M${p}V72H0Z" fill="${col(k)}" opacity=".14"/><path d="M${p}" fill="none" stroke="${col(k)}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
 $('now').innerHTML=S.map(([k,n])=>`<section class="card"><h2><span class="key" style="background:${col(k)}"></span>${k==='xang'?'Gasoline E10 RON 95‑III':n}</h2><b>${f(L[k])}</b><p><strong>${ar(L['c_'+k])}${f(Math.abs(L['c_'+k]))}</strong> since ${ds(P)}</p>${L[k+'2']?`<p>Zone 2: ${f(L[k+'2'])}</p>`:''}${spark(k)}</section>`).join('');
