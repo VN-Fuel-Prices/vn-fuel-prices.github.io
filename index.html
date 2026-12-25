@@ -52,7 +52,8 @@ td i{font-style:normal;color:var(--mute);font-size:14px;margin-left:4px}td.hi{fo
 .up{color:#0b8a4b}.dn{color:#d9001f}.eq{color:#e0a100}
 #why{border-top:1px solid var(--line2);margin-top:52px;padding-top:36px}#why p{margin:0;max-width:75ch}#why a{color:inherit}
 #sum{display:grid;gap:8px;margin:6px 0 22px}.watch{background:var(--sky);border-radius:12px;padding:16px 20px;margin-bottom:10px}.watch h3{margin-bottom:4px}
-.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px 36px;padding:22px 0;border-top:1px solid var(--line)}.ev h3{font-size:18px}.ev h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--mute)}.ev .mv{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}.ev .src{font-size:14px;color:var(--mute);margin-top:6px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px 36px;padding:22px 0;border-top:1px solid var(--line)}.ev h3{font-size:18px}.ev h4,#heads h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--mute)}.ev .mv{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}#why .src{font-size:14px;color:var(--mute);margin-top:6px}
+#heads{padding:14px 0 30px}#heads .g2{margin-top:10px;gap:20px 36px}#heads ul{list-style:none;margin:0;padding:0}#heads li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}#heads li span{display:block;font-size:14px;color:var(--mute)}#heads a{text-decoration:none}#heads a:hover{text-decoration:underline}#evh{margin-bottom:12px}
 summary{font-weight:600;min-height:44px;display:list-item;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:inherit}
 @media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
@@ -87,6 +88,9 @@ main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.sc
 <div class="g2"><div><div class="leg" id="yl"></div><div class="ch" id="c7"></div></div><div class="scroll"><table id="yt"></table></div></div></section>
 <section id="why"><h2>Why prices moved</h2><div id="sum"></div>
 <div class="watch" data-until="2027-01-07"><h3>What to watch: the VAT exemption on fuel ends on 31 December 2026</h3><p>The Ministry of Finance has proposed bringing back 10% VAT on fuel from 1 January 2027. It estimates about 2,400 VND/liter more for diesel and 1,900 for gasoline. As of 23 December this was a proposal, not a decision. Source: <a href="https://cafef.vn/xang-dau-co-the-chiu-thue-vat-10-tro-lai-tu-ngay-1-1-2027-18826122322502871.chn">CafeF</a>.</p></div>
+<div id="heads" hidden><h3>Latest headlines</h3><div class="g2"><div><h4>World</h4><ul data-g="world"></ul></div><div><h4>Vietnam</h4><ul data-g="vietnam"></ul></div></div>
+<p class="src">Picked daily by keyword from the publishers' news feeds. Some are in Vietnamese.</p></div>
+<h3 id="evh">Main price moves in 2026</h3>
 <!-- Event notes, newest first. The price moves are worked out from data-from and data-to. -->
 <div class="ev" data-from="2026-12-17" data-to="2026-12-24"><div><p class="sub"></p><h3>A small rise after tanker attacks</h3><div class="mv"></div></div>
 <div><h4>World</h4><p>Iran hit at least eight oil tankers in one day, the most since the war began. Brent gained 5.5% in the week to 18 December and closed at $90.02 a barrel.</p><p class="src">Source: <a href="https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/">The National</a></p></div>
@@ -105,10 +109,11 @@ main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.sc
 <div><h4>World</h4><p>The US and Israel attacked Iran at the end of February and the strait closed. It carries about 20% of the oil the world uses. Brent rose to around $103 a barrel in March.</p><p class="src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis">Wikipedia</a>, <a href="https://nguoiquansat.vn/shs-bien-dong-hormuz-day-gia-xang-dau-trong-nuoc-tang-gan-60-viet-nam-kich-hoat-loat-giai-phap-ung-pho-kip-thoi-281986.html">Người Quan Sát</a></p></div>
 <div><h4>Vietnam</h4><p>The government cut fuel import tax to 0% in March, paid part of the price from the stabilization fund, and from 27 March removed environmental, special consumption and value added tax.</p><p class="src">Source: <a href="https://vneconomy.vn/ha-kich-san-thue-bao-ve-moi-truong-tu-0h-ngay-273.htm">VnEconomy</a>, <a href="https://dantri.com.vn/kinh-doanh/vi-sao-gia-xang-giam-manh-hon-9500-donglit-chi-trong-2-ngay-20260327071412343.htm">Dân trí</a></p></div></div>
 </details>
-<p class="sub" style="margin-top:16px">Event notes written on <time datetime="2026-12-25">25 Dec 2026</time> from the news sources linked above.</p></section>
+<p class="sub" style="margin-top:16px">Notes on the main price moves were written on <time datetime="2026-12-25">25 Dec 2026</time> from the news sources linked above.</p></section>
 </main>
 <footer><div class="w"><p>Source: <a href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
 <!-- One line per price change: [effective date, diesel zone 1, gasoline zone 1, diesel zone 2, gasoline zone 2]. Add new lines at the end. -->
+<script id="news" type="application/json">[]</script>
 <script id="data" type="application/json">[
 ["2020-01-15", 16540, null],
 ["2020-01-30", 16130, null],
@@ -427,6 +432,8 @@ return`<p>${ar(c)}<b>${n}</b> ${s?`${s>0?'rose':'fell'} ${f(Math.abs(c))} VND/li
 $('sum').innerHTML=why('dau')+why('xang');
 document.querySelectorAll('.ev').forEach(e=>{const a=R.find(r=>r.d===e.dataset.from),z=R.find(r=>r.d===e.dataset.to);e.querySelector('.sub').textContent=`${ds(a)} to ${ds(z)}`;
 e.querySelector('.mv').innerHTML=S.map(([k])=>`<div>${k==='dau'?'Diesel':'Gasoline'}: ${f(a[k])} to ${f(z[k])} ${ar(z[k]-a[k])}${pct(Math.abs(z[k]/a[k]-1))}</div>`).join('')});
+for(const n of JSON.parse($('news').textContent)){const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span'),[y,m,d]=n.d.split('-').map(Number);if(!/^https:/.test(n.u))continue;
+a.href=n.u;a.textContent=n.t;a.lang=n.l;a.rel='noopener';a.target='_blank';s.textContent=`${ds({y,m,day:d})}, ${n.s}`;li.append(a,s);document.querySelector(`#heads [data-g="${n.g}"]`)?.append(li);$('heads').hidden=false}
 document.querySelectorAll('[data-until]').forEach(e=>{e.hidden=Date.now()>Date.parse(e.dataset.until)});
 const T=[['Diesel 0.05S-II','dau'],['Gasoline E10 RON 95-III','xang']];
 // The three tables of the weekly email, also used by the export

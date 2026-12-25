@@ -7,7 +7,7 @@ on:
     - cron: "7 11 * * *"
   workflow_dispatch:
   push:
-    paths: [tools/fetch.py, .github/workflows/update.yml]
+    paths: [tools/fetch.py, tools/news.py, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -21,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/fetch.py
+      - run: python3 tools/news.py
+        continue-on-error: true
       - name: Save changes
         run: |
           git config user.name "github-actions[bot]"
