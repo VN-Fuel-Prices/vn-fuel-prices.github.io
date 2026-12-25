@@ -6,7 +6,7 @@
 <meta name="description" content="Retail diesel and gasoline prices in Vietnam, updated weekly, with charts and an Excel export.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#241f20;--mute:#56534f;--line:#efeeed;--line2:#d6d4d3;--dau:#eb0028;--xang:#241f20;--sky:#f7f6f6}
+:root{color-scheme:light;--bg:#fff;--ink:#241f20;--mute:#56534f;--line:#efeeed;--line2:#d6d4d3;--dau:#eb0028;--xang:#1f77c9;--sky:#f7f6f6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,7 @@ label{font-size:15px;color:var(--mute)}
 select{font:inherit;font-size:16px;min-height:44px;margin-left:6px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
 .f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .link{font:inherit;font-size:15px;min-height:44px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
-.dl{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#eb0028;color:#fff;cursor:pointer;white-space:nowrap}.dl:hover{opacity:.88}.dl:disabled{opacity:.55;cursor:default}
+.dl{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}.dl:hover{opacity:.88}.dl:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--xang);outline-offset:3px}
 .ch{position:relative;margin-top:10px}.ch svg{display:block;width:100%;touch-action:pan-y}
 .ch text{font:13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--mute)}.ch text.v{fill:var(--ink);font-weight:600;font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
@@ -462,7 +462,7 @@ let lw=0;const ro=new ResizeObserver(()=>{const w=$('price').clientWidth;if(w&&w
 const LIB=['lib/exceljs.min.js','lib/jszip.min.js'];
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.append(s)});
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),colL=n=>String.fromCharCode(64+n),serial=r=>r.t/DAY+25569;
-const COL={dau:'EB0028',xang:'241F20',gap:'898784'};
+const COL={dau:'EB0028',xang:'1F77C9',gap:'898784'};
 // c: {title, type:'line'|'bar', sheet, r0, r1, x:[col, isDate, values], se:[[name, col, colour, values]], fmt, low}
 const chartXml=c=>{const ref=k=>`'${c.sheet}'!$${colL(k)}$${c.r0}:$${colL(k)}$${c.r1}`,n=c.r1-c.r0+1,pts=v=>`<c:ptCount val="${n}"/>`+v.map((x,i)=>x==null?'':`<c:pt idx="${i}"><c:v>${esc(x)}</c:v></c:pt>`).join('');
 const txt=(z,b)=>`<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${z}" b="${b}"><a:solidFill><a:srgbClr val="404055"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>`;
