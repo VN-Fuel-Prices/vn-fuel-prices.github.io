@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vietnam Fuel Prices</title>
+<title>Trucking Fuel Price</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="description" content="Retail diesel and gasoline prices in Vietnam, updated weekly, with charts and an Excel export.">
@@ -55,7 +55,7 @@ td i{font-style:normal;color:var(--mute);font-size:14px;margin-left:4px}td.hi{fo
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px 36px;padding:22px 0;border-top:1px solid var(--line)}.ev h3{font-size:18px}.ev h4,#heads h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--mute)}.ev .mv{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}#why .src{font-size:14px;color:var(--mute);margin-top:6px}
 #heads{padding:14px 0 30px}#heads .g2{margin-top:10px;gap:20px 36px}#heads ul{list-style:none;margin:0;padding:0}#heads li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}#heads li span{display:block;font-size:14px;color:var(--mute)}#heads a{text-decoration:none}#heads a:hover{text-decoration:underline}#evh{margin-bottom:12px}
 summary{font-weight:600;min-height:44px;display:list-item;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
-footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:inherit}
+footer{padding:48px 0 40px;color:var(--mute);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}footer a{color:inherit}#by{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);max-width:none;color:var(--ink)}
 @media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header{padding-bottom:24px}h1{margin-top:16px}.dl{margin-bottom:10px}.now{gap:10px}.card{padding:14px 14px 0}.card h2{font-size:14px;min-height:3.1em}.card svg{width:calc(100% + 28px);margin-inline:-14px;height:44px}.card strong{font-size:16px}main section{padding-top:40px}.f label{flex:1 1 90px;display:grid}.f select{margin:0;width:100%}}
 @media(max-width:600px){#rep{min-width:0;font-size:14px}#rep th,#rep td{padding-left:4px}#rep .key{margin-right:5px}#rep :is(th,td):nth-child(3){display:none}#rep thead th{font-size:13px}td i{display:block;margin:0;font-size:13px}.scroll #st{min-width:0;font-size:14px}#st th,#st td{padding-left:6px}.tabs{gap:0 16px}.tabs button{font-size:15px}}
@@ -71,7 +71,7 @@ main section:nth-of-type(1){grid-column:2;grid-row:1}main section:nth-of-type(2)
 main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.scroll #rep{min-width:0;font-size:15px}#rep th,#rep td{padding-left:8px}#rep td i{display:block;margin:0}}
 @media(min-width:2200px){.w{max-width:2040px}}
 </style></head><body>
-<header><div class="w"><div class="bar"><h1>Vietnam Fuel Prices</h1><button class="dl" id="dl" type="button" disabled>Export to Excel</button></div><p id="eff"></p><p>Last checked <time id="chk" datetime="2026-12-25"></time></p><p id="dls" class="sub" role="status"></p><div id="warn"></div>
+<header><div class="w"><div class="bar"><h1>Trucking Fuel Price</h1><button class="dl" id="dl" type="button" disabled>Export to Excel</button></div><p id="eff"></p><p>Last checked <time id="chk" datetime="2026-12-25"></time></p><p id="dls" class="sub" role="status"></p><div id="warn"></div>
 <div class="now" id="now"></div></div></header>
 <main class="w" id="price">
 <section><div class="head"><h2>What changed</h2><label for="base">Compare with base date <select id="base"></select></label></div>
@@ -111,7 +111,7 @@ main section:nth-of-type(3) .g2{grid-template-columns:minmax(0,1fr);gap:20px}.sc
 </details>
 <p class="sub" style="margin-top:16px">Notes on the main price moves were written on <time datetime="2026-12-25">25 Dec 2026</time> from the news sources linked above.</p></section>
 </main>
-<footer><div class="w"><p>Source: <a href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p></div></footer>
+<footer><div class="w"><p>Source: <a href="https://www.petrolimex.com.vn/ndi/thong-cao-bao-chi.html">Petrolimex press releases</a>. Retail prices in Zone 1, VAT included. Independent page, not run by Petrolimex.</p><p>Gasoline is RON 95-III, now sold as E10 RON 95-III. Its prices start in 2024 and diesel 0.05S-II prices start in 2020.</p><p id="by">© 2026 SPM. For questions, please contact <a href="mailto:huu.nguyen@expeditors.com">huu.nguyen@expeditors.com</a>.</p></div></footer>
 <!-- One line per price change: [effective date, diesel zone 1, gasoline zone 1, diesel zone 2, gasoline zone 2]. Add new lines at the end. -->
 <script id="news" type="application/json">[
 {"g": "world", "s": "Rigzone", "l": "en", "d": "2026-12-25", "t": "Oil Wavers as Hormuz Flows Hold Steady", "u": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true"},
@@ -427,9 +427,10 @@ const group=(rows,by)=>{const M=new Map();for(const r of rows){const k=by==='y'?
 return[...M.values()].map(a=>{const r=a[0],o={y:r.y,m:r.m,q:r.q,n:a.length,t:by==='y'?r.y:by==='q'?r.y*4+r.q:r.y*12+r.m,lab:by==='y'?''+r.y:by==='q'?`Q${r.q} ${r.y}`:`${MN[r.m-1]} ${r.y}`};for(const[k]of S){const v=a.map(x=>x[k]).filter(Boolean);o[k]=v.length?avg(v):null;o['hi_'+k]=v.length?Math.max(...v):null;o['lo_'+k]=v.length?Math.min(...v):null;o['end_'+k]=v.length?v.at(-1):null}return o})};
 
 // Header and report tables
-$('eff').textContent='Petrolimex retail prices in Zone 1, VND/liter, effective 15:00 on '+dl(L);
+$('eff').textContent='Petrolimex retail prices in Vietnam, Zone 1, VND/liter, effective 15:00 on '+dl(L);
 const CK=$('chk').dateTime;$('chk').textContent=new Date(CK+'T00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 if(Date.now()-Date.parse(CK)>3*DAY)$('warn').innerHTML='<div class="warn">This page has not been checked for more than three days, so a newer price may be out. See the source link at the bottom of the page.</div>';
+document.querySelector('#by').firstChild.data=`© ${Math.max(2026,new Date().getFullYear())} SPM. For questions, please contact `;
 // Price cards, each with its last 12 months as a small area chart
 const spark=k=>{const v=R.filter(r=>r.t>L.t-366*DAY&&r[k]),lo=Math.min(...v.map(r=>r[k])),hi=Math.max(...v.map(r=>r[k])),a=v[0].t,p=v.map(r=>((r.t-a)/(L.t-a)*300).toFixed(1)+','+(66-(r[k]-lo)/(hi-lo)*60).toFixed(1)).join('L');return`<svg viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="Price over the last 12 months"><path d="M${p}V72H0Z" fill="${col(k)}" opacity=".14"/><path d="M${p}" fill="none" stroke="${col(k)}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
 $('now').innerHTML=S.map(([k,n])=>`<section class="card"><h2><span class="key" style="background:${col(k)}"></span>${k==='xang'?'Gasoline E10 RON 95‑III':n}</h2><b>${f(L[k])}</b><p><strong>${ar(L['c_'+k])}${f(Math.abs(L['c_'+k]))}</strong> since ${ds(P)}</p>${L[k+'2']?`<p>Zone 2: ${f(L[k+'2'])}</p>`:''}${spark(k)}</section>`).join('');
@@ -533,7 +534,7 @@ const sheet=(name,cols,rows,frozen=true)=>{const w=B.addWorksheet(name,{views:fr
 const D=B.addWorksheet('Dashboard',{views:[{showGridLines:false}]}),N='#,##0',NC='+#,##0;-#,##0;0',PC='+0.0%;-0.0%;0.0%',DT='dd mmm yyyy',day=r=>new Date(r.t);
 D.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
 D.getColumn(1).width=34;for(let c=2;c<=14;c++)D.getColumn(c).width=15;
-D.getCell('A1').value='Vietnam Fuel Prices';D.getCell('A1').font={name:'Calibri',bold:true,size:20,color:{argb:NAVY}};
+D.getCell('A1').value='Trucking Fuel Price';D.getCell('A1').font={name:'Calibri',bold:true,size:20,color:{argb:NAVY}};
 D.getCell('A2').value=`Petrolimex retail price, Zone 1, VND/liter, VAT included. Latest price effective 15:00 on ${dl(L)}.`;D.getCell('A2').font={name:'Calibri',size:11,color:{argb:'FF56534F'}};
 let r=4;for(const t of report(R.find(x=>x.d===$('base').value))){const h=D.getRow(r);t.h.forEach((x,i)=>h.getCell(i+1).value=x);h.height=32;hd(h,1,t.h.length);t.r.forEach((x,j)=>{const w=D.getRow(r+1+j);w.getCell(1).value=x[0];w.getCell(1).font={name:'Calibri',size:11,bold:true};w.getCell(1).border=box;x.slice(1).forEach(([v,m],i)=>{const c=w.getCell(i+2);c.value=v;c.numFmt=m===2?N:m?'0.0%;-0.0%':'#,##0;(#,##0)';c.border=box;c.alignment={horizontal:'right'};c.font={name:'Calibri',size:11,bold:i===x.length-2}})});r+=t.r.length+2}
 const top=r;
@@ -561,7 +562,7 @@ return Z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/
 (async()=>{let d=null;const host=!!window.claude;if(host)try{d=await claude.use('downloads')}catch{}
 if(host&&!d){$('dls').textContent='Export is not available in this view.';return}
 $('dl').disabled=false;$('dl').onclick=async()=>{const say=t=>$('dls').textContent=t;$('dl').disabled=true;say('Preparing the file…');
-try{if(!window.ExcelJS)await load(LIB[0]);if(!window.JSZip)await load(LIB[1]);const data=await workbook(),filename=`Vietnam fuel prices ${L.d}.xlsx`;
+try{if(!window.ExcelJS)await load(LIB[0]);if(!window.JSZip)await load(LIB[1]);const data=await workbook(),filename=`Trucking Fuel Price ${L.d}.xlsx`;
 if(d)await d.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}say('Excel file ready.')}catch(e){console.error(e);say('The file was not saved. Please try again.')}$('dl').disabled=false}})();
 
 }
