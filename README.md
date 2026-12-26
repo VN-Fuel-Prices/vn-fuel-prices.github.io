@@ -2,7 +2,7 @@
 
 Retail diesel 0.05S-II and gasoline RON 95-III prices in Vietnam, from Petrolimex. This is an independent page, not run by Petrolimex.
 
-**Open the page: https://vn-fuel-prices.github.io**
+**Open the page: https://trucking-fuel-price.github.io**
 
 - `index.html`: the page and its price data, one line per price change
 - `backup/`: Excel exports, one per update

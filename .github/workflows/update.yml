@@ -1,6 +1,6 @@
 name: Update prices
 
-# Every day at 15:37 and 18:07 in Vietnam. Petrolimex usually changes prices on Thursday at 15:00.
+# Prices and headlines, every day at 15:37 and 18:07 in Vietnam. Petrolimex usually changes prices on Thursday at 15:00.
 on:
   schedule:
     - cron: "37 8 * * *"
